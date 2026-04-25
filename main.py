@@ -184,6 +184,12 @@ class SwapChessGame:
 # ---------------------------------------------------------------------------
 
 STOCKFISH_PATH = os.environ.get("STOCKFISH_PATH", "/usr/games/stockfish")
+# apt installs stockfish to /usr/games/stockfish on Debian/Ubuntu
+# Fall back to checking common locations
+for _sf_path in ["/usr/games/stockfish", "/usr/bin/stockfish", "/usr/local/bin/stockfish"]:
+    if os.path.exists(_sf_path):
+        STOCKFISH_PATH = _sf_path
+        break
 
 async def get_bot_move(game: SwapChessGame) -> Optional[str]:
     """Return UCI string for the bot's chosen move."""
