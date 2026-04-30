@@ -392,11 +392,12 @@
   .sq.dark  .coord-rank, .sq.dark  .coord-file  { color: var(--white-sq); }
 
   .piece {
-    font-size: calc(var(--board-size) / 10.5);
-    line-height: 1;
+    width: calc(var(--board-size) / 9.5);
+    height: calc(var(--board-size) / 9.5);
     pointer-events: none;
     transition: transform 0.1s;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+    display: block;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));
   }
 
   /* move dot hint */
@@ -643,7 +644,7 @@
     <p class="tagline">Chess, with a twist of sacrifice</p>
   </div>
 
-  <div class="deco-line"><span>♟</span></div>
+  <div class="deco-line"><img src="/api/piece/white/pawn" style="width:22px;height:22px;opacity:0.5"></div>
 
   <div class="menu-card">
     <div class="menu-title">Quick Play vs Bot</div>
@@ -655,7 +656,7 @@
         <div class="level-btn" data-level="5">Master</div>
       </div>
     </div>
-    <button class="btn primary" onclick="startBotGame()">♟ Play vs Bot</button>
+    <button class="btn primary" onclick="startBotGame()">Play vs Bot</button>
 
     <div class="divider"></div>
 
@@ -691,7 +692,7 @@
 <!-- ════════════════ GAME ════════════════ -->
 <div id="game" class="screen">
   <div class="game-header">
-    <span class="game-title">♟ SwapChess</span>
+    <span class="game-title"><img src="/api/piece/white/knight" style="width:20px;height:20px;vertical-align:middle;margin-right:4px"> SwapChess</span>
     <div style="display:flex;gap:0.5rem;align-items:center">
       <span id="room-code-badge" style="font-family:'Cinzel',serif;font-size:0.78rem;color:var(--muted);letter-spacing:0.1em"></span>
       <button class="btn sm danger" onclick="resignOrLeave()">Resign</button>
@@ -930,10 +931,30 @@ function enterGame() {
 // ════════════════════════════════════════════════════════════
 //  BOARD RENDERING
 // ════════════════════════════════════════════════════════════
-const PIECE_UNICODE = {
-  'K': '♔', 'Q': '♕', 'R': '♖', 'B': '♗', 'N': '♘', 'P': '♙',
-  'k': '♚', 'q': '♛', 'r': '♜', 'b': '♝', 'n': '♞', 'p': '♟',
+const PIECE_TYPE_MAP = {
+  'K': 'king',   'Q': 'queen',  'R': 'rook',
+  'B': 'bishop', 'N': 'knight', 'P': 'pawn',
 };
+
+// Pre-warm image cache so pieces appear instantly
+const _pieceImgCache = {};
+['white','black'].forEach(color => {
+  Object.values(PIECE_TYPE_MAP).forEach(type => {
+    const img = new Image();
+    img.src = `/api/piece/${color}/${type}`;
+    _pieceImgCache[`${color}-${type}`] = img;
+  });
+});
+
+function makePieceImg(symbol) {
+  const color = symbol === symbol.toUpperCase() ? 'white' : 'black';
+  const type  = PIECE_TYPE_MAP[symbol.toUpperCase()];
+  const img   = document.createElement('img');
+  img.src     = `/api/piece/${color}/${type}`;
+  img.className = 'piece';
+  img.alt     = `${color} ${type}`;
+  return img;
+}
 
 function squareName(file, rank) {
   return 'abcdefgh'[file] + (rank + 1);
@@ -1025,10 +1046,7 @@ function renderBoard() {
       // Piece
       const piece = gameState.pieces[sq];
       if (piece) {
-        const span = document.createElement('span');
-        span.className = 'piece';
-        span.textContent = PIECE_UNICODE[piece.symbol] || piece.symbol;
-        div.appendChild(span);
+        div.appendChild(makePieceImg(piece.symbol));
       }
 
       div.addEventListener('click', () => handleSquareClick(sq));

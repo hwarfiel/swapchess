@@ -9,7 +9,7 @@ import chess
 import chess.engine
 import chess.svg
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 import os
 
@@ -422,6 +422,22 @@ async def get_room_info(room_code: str):
         "full": room.is_full(),
         "players": list(room.players.keys()),
     }
+
+
+@app.get("/api/piece/{color}/{piece_type}", response_class=Response)
+async def get_piece_svg(color: str, piece_type: str):
+    """Serve a piece SVG using chess.svg library."""
+    color_map = {"white": chess.WHITE, "black": chess.BLACK}
+    piece_map = {
+        "king": chess.KING, "queen": chess.QUEEN, "rook": chess.ROOK,
+        "bishop": chess.BISHOP, "knight": chess.KNIGHT, "pawn": chess.PAWN,
+    }
+    if color not in color_map or piece_type not in piece_map:
+        return Response("Not found", status_code=404)
+    piece = chess.Piece(piece_map[piece_type], color_map[color])
+    svg = chess.svg.piece(piece, size=60)
+    return Response(content=svg, media_type="image/svg+xml",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/", response_class=HTMLResponse)
