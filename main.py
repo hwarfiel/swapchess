@@ -13,6 +13,8 @@ from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 import os
 
+#THIS IS A COMMENT TO MAKE SURE EVERYTHING IS COMMITED
+
 app = FastAPI(title="SwapChess")
 
 # ---------------------------------------------------------------------------
