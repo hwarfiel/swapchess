@@ -46,3 +46,6 @@ swapchess/
 ├── railway.toml
 └── nixpacks.toml      # Installs Stockfish on Railway
 ```
+
+## Author
+Hayden Warfield 2026
