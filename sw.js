@@ -1,23 +1,49 @@
-const CACHE_NAME = 'pwa-cache-v1';
+const CACHE_NAME = 'swapchess-cache-v2';
 const urlsToCache = [
   '/',
-  '/index.html',
-  '/styles.css',
-  '/script.js'
+  '/manifest.json',
+  '/script.js',
+  '/static/stylesheet.css',
+  '/static/logo.png',
 ];
 
-// Install Service Worker
+// Install: pre-cache the app shell. Use individual requests via allSettled so
+// one failure doesn't reject the whole install (addAll is all-or-nothing).
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(urlsToCache.map(url => cache.add(url)))
+    ).then(() => self.skipWaiting())
   );
 });
 
-// Cache and return requests
+// Activate: drop old caches.
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+// Fetch strategy:
+//  - Never touch API calls or WebSocket upgrades — always go to the network.
+//  - Everything else: network-first, falling back to cache when offline.
 self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+
+  if (request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) {
+    return; // let the browser handle it normally
+  }
+
   event.respondWith(
-    caches.match(event.request)
-      .then(response => response || fetch(event.request))
+    fetch(request)
+      .then(response => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
+        return response;
+      })
+      .catch(() => caches.match(request).then(r => r || caches.match('/')))
   );
 });

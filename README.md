@@ -12,9 +12,12 @@ Chess with a twist: on your turn, you can **swap** any of your non-pawn pieces w
 
 ## Features
 - ♟ Play vs Bot (Novice / Skilled / Master) — uses Stockfish when available, otherwise a smart fallback
-- 👥 Multiplayer via room code — share a 6-character code with a friend
+- 👥 Multiplayer via room code — share a 6-character code with a friend (one-tap copy)
 - ⇄ Visual swap mode — click the swap toggle or press **S** to activate
+- Captured-pieces tray with live material advantage
 - Promotion picker, check highlighting, move history
+- Player names (remembered locally) and a "Play Again" rematch button
+- Installable PWA with offline app shell, tuned for mobile
 
 ## Local Development
 

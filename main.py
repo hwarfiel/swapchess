@@ -9,9 +9,11 @@ import chess
 import chess.engine
 import chess.svg
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import HTMLResponse, Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 #THIS IS A COMMENT TO MAKE SURE EVERYTHING IS COMMITED
 
@@ -444,8 +446,35 @@ async def get_piece_svg(color: str, piece_type: str):
 
 @app.get("/", response_class=HTMLResponse)
 async def index():
-    with open("static/index.html") as f:
+    # Always decode as UTF-8 — the file contains non-ASCII characters, and the
+    # platform default encoding (e.g. cp1252 on Windows, ascii under a bare C
+    # locale on Railway) would raise UnicodeDecodeError and 500 the healthcheck.
+    with open(os.path.join(BASE_DIR, "static", "index.html"), encoding="utf-8") as f:
         return f.read()
 
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# ── PWA / root assets ──────────────────────────────────────────────────────
+# The manifest, service worker and registration script are referenced from the
+# site root, so they need explicit routes (StaticFiles is only mounted at
+# /static). A service worker must be served from the root to control the whole
+# origin scope.
+@app.get("/manifest.json")
+async def manifest():
+    return FileResponse(os.path.join(BASE_DIR, "manifest.json"),
+                        media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+async def service_worker():
+    return FileResponse(os.path.join(BASE_DIR, "sw.js"),
+                        media_type="application/javascript",
+                        headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/script.js")
+async def script_js():
+    return FileResponse(os.path.join(BASE_DIR, "script.js"),
+                        media_type="application/javascript")
+
+
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
