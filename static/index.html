@@ -1,79 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="/manifest.json">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c10">
+<meta name="description" content="Chess, with a twist of sacrifice — swap any piece with one of your own pawns.">
 <title>SwapChess</title>
-<link rel="icon" type="image/x-icon" href="./static/logo.png">
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="apple-touch-icon" href="/static/logo.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/static/stylesheet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<script src="script.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script src="/script.js" defer></script>
 </head>
 <body>
 
 <!-- ════════════════ LANDING ════════════════ -->
 <div id="landing" class="screen active">
-  <div class="logo-wrap">
-    <h1>SwapChess</h1>
-    <p class="tagline">Chess, with a twist of sacrifice</p>
-  </div>
+  <div class="landing-inner">
+    <div class="logo-wrap">
+      <img class="logo-mark" src="/api/piece/white/knight" alt="">
+      <h1>SwapChess</h1>
+      <p class="tagline">Chess, with a twist of sacrifice</p>
+    </div>
 
-  <div class="deco-line"><img src="/api/piece/white/pawn" style="width:22px;height:22px;opacity:0.5"></div>
+    <div class="deco-line"><span>⇄</span></div>
 
-  <div class="menu-card">
-    <div class="menu-title">Quick Play vs Bot</div>
-    <div class="form-group">
-      <div class="form-label">Difficulty</div>
-      <div class="bot-levels">
-        <div class="level-btn" data-level="1">Novice</div>
-        <div class="level-btn active" data-level="3">Skilled</div>
-        <div class="level-btn" data-level="5">Master</div>
+    <div class="menu-card">
+      <div class="form-group">
+        <label class="form-label" for="player-name-input">Your Name</label>
+        <input class="input-field name" id="player-name-input" maxlength="20" placeholder="Player" autocomplete="off">
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="menu-title">Quick Play vs Bot</div>
+      <div class="form-group">
+        <div class="form-label">Difficulty</div>
+        <div class="bot-levels" role="group" aria-label="Bot difficulty">
+          <button type="button" class="level-btn" data-level="1">
+            <span class="lv-name">Novice</span><span class="lv-sub">Casual</span>
+          </button>
+          <button type="button" class="level-btn active" data-level="3">
+            <span class="lv-name">Skilled</span><span class="lv-sub">Balanced</span>
+          </button>
+          <button type="button" class="level-btn" data-level="5">
+            <span class="lv-name">Master</span><span class="lv-sub">Ruthless</span>
+          </button>
+        </div>
+      </div>
+      <button class="btn primary" onclick="startBotGame()">♞ Play vs Bot</button>
+
+      <div class="divider labelled"><span>or</span></div>
+
+      <div class="menu-title">Multiplayer</div>
+      <div class="mp-buttons">
+        <button class="btn" onclick="showCreateRoom()">⊕ Create Room</button>
+        <button class="btn" onclick="showJoinRoom()">⤵ Join Room</button>
       </div>
     </div>
-    <button class="btn primary" onclick="startBotGame()">Play vs Bot</button>
 
-    <div class="divider"></div>
-
-    <div class="menu-title">Multiplayer</div>
-    <button class="btn" style="margin-bottom:0.5rem" onclick="showCreateRoom()">⊕ Create Room</button>
-    <button class="btn" onclick="showJoinRoom()">⤵ Join Room</button>
-  </div>
-
-  <!-- Create room panel -->
-  <div id="create-panel" class="menu-card" style="display:none">
-    <div class="menu-title">Created — Share this code</div>
-    <div class="room-code-display">
-      <div class="code" id="created-code">——</div>
-      <div class="hint">Send this to your opponent</div>
+    <!-- Create room panel -->
+    <div id="create-panel" class="menu-card" style="display:none">
+      <div class="menu-title">Share this code</div>
+      <div class="room-code-display">
+        <div class="code" id="created-code">——</div>
+        <button class="copy-btn" id="copy-code-btn" onclick="copyRoomCode()" aria-label="Copy room code">Copy code</button>
+      </div>
+      <div id="waiting-msg" class="waiting-msg">
+        <span class="wait-pulse"></span>Waiting for opponent to join…
+      </div>
+      <button class="btn danger sm center" onclick="cancelRoom()">Cancel</button>
     </div>
-    <div id="waiting-msg" style="text-align:center;color:var(--muted);font-style:italic;font-size:0.9rem;margin-bottom:1rem">
-      <span class="wait-pulse"></span>Waiting for opponent…
-    </div>
-    <button class="btn danger sm" onclick="cancelRoom()">Cancel</button>
-  </div>
 
-  <!-- Join room panel -->
-  <div id="join-panel" class="menu-card" style="display:none">
-    <div class="menu-title">Enter Room Code</div>
-    <div class="form-group">
-      <input class="input-field" id="join-code-input" maxlength="6" placeholder="XXXXXX" oninput="this.value=this.value.toUpperCase()">
+    <!-- Join room panel -->
+    <div id="join-panel" class="menu-card" style="display:none">
+      <div class="menu-title">Enter Room Code</div>
+      <div class="form-group">
+        <input class="input-field code-input" id="join-code-input" maxlength="6" placeholder="XXXXXX" inputmode="latin" autocomplete="off" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <button class="btn primary" onclick="joinRoom()">Join Game</button>
+      <button class="btn ghost" style="margin-top:0.5rem" onclick="hideJoinRoom()">Back</button>
     </div>
-    <button class="btn primary" onclick="joinRoom()">Join Game</button>
-    <button class="btn" style="margin-top:0.5rem" onclick="hideJoinRoom()">Back</button>
+
+    <div class="rules-hint">
+      <strong>SwapMove:</strong> on your turn, sacrifice one of your pawns to teleport
+      any of your other pieces onto that pawn's square.
+    </div>
   </div>
 </div>
 
 <!-- ════════════════ GAME ════════════════ -->
 <div id="game" class="screen">
   <div class="game-header">
-    <span class="game-title"><img src="/api/piece/white/knight" style="width:20px;height:20px;vertical-align:middle;margin-right:4px"> SwapChess</span>
-    <div style="display:flex;gap:0.5rem;align-items:center">
-      <span id="room-code-badge" style="font-family:'Cinzel',serif;font-size:0.78rem;color:var(--muted);letter-spacing:0.1em"></span>
-      <button class="btn sm danger" onclick="resignOrLeave()">Resign</button>
+    <span class="game-title"><img src="/api/piece/white/knight" alt="" class="title-mark"> SwapChess</span>
+    <div class="header-actions">
+      <button class="chip" id="room-code-badge" onclick="copyRoomCode()" style="display:none" aria-label="Copy room code"></button>
+      <button class="btn sm danger" onclick="resignOrLeave()" id="resign-btn">Resign</button>
     </div>
   </div>
 
@@ -83,36 +108,46 @@
       <div class="player-bar" id="top-bar">
         <div class="color-dot" id="top-dot"></div>
         <span class="name" id="top-name">Opponent</span>
-        <span class="turn-indicator">● Your turn</span>
+        <span class="captured" id="top-captured"></span>
+        <span class="material" id="top-material"></span>
+        <span class="turn-indicator" id="top-turn">● Their turn</span>
       </div>
       <div class="board-container">
         <div id="board"></div>
+        <div class="board-flash" id="board-flash"></div>
       </div>
       <div class="player-bar" id="bot-bar">
         <div class="color-dot" id="bot-dot"></div>
         <span class="name" id="bot-name">You</span>
-        <span class="turn-indicator">● Your turn</span>
+        <span class="captured" id="bot-captured"></span>
+        <span class="material" id="bot-material"></span>
+        <span class="turn-indicator" id="bot-turn">● Your turn</span>
       </div>
+
+      <!-- Mobile action bar (shown under board on small screens) -->
+      <button class="swap-fab" id="swap-fab" onclick="toggleSwapMode()">
+        <span class="icon">⇄</span> <span id="swap-fab-label">Swap Mode</span>
+      </button>
     </div>
 
     <!-- Sidebar -->
     <div class="sidebar">
-      <div class="panel">
+      <div class="panel status-panel">
         <div class="panel-title">Status</div>
         <div class="status-text" id="status-text">Waiting…</div>
       </div>
 
       <div class="panel" id="swap-panel">
         <div class="panel-title">SwapMove</div>
-        <div class="swap-toggle" id="swap-toggle" onclick="toggleSwapMode()">
+        <button class="swap-toggle" id="swap-toggle" onclick="toggleSwapMode()">
           <span class="icon">⇄</span>
-          <div>
-            <div class="label">Swap Mode</div>
-            <div class="sub">Click to activate</div>
-          </div>
-        </div>
-        <div style="margin-top:0.6rem;font-size:0.8rem;color:var(--muted);font-style:italic;line-height:1.4">
-          Sacrifice a pawn to teleport any piece to its square.
+          <span class="toggle-text">
+            <span class="label">Swap Mode</span>
+            <span class="sub" id="swap-sub">Click or press S</span>
+          </span>
+        </button>
+        <div class="swap-hint-text">
+          Sacrifice a pawn to teleport any piece onto its square.
         </div>
       </div>
 
@@ -130,7 +165,8 @@
     <div class="modal-icon" id="result-icon">♛</div>
     <div class="modal-title" id="result-title">Game Over</div>
     <div class="modal-sub" id="result-sub">—</div>
-    <button class="btn primary" onclick="backToMenu()">← Back to Menu</button>
+    <button class="btn primary" id="result-again" onclick="playAgain()" style="display:none">↻ Play Again</button>
+    <button class="btn ghost" onclick="backToMenu()">← Back to Menu</button>
   </div>
 </div>
 
@@ -142,7 +178,7 @@
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // ════════════════════════════════════════════════════════════
@@ -155,25 +191,44 @@ let selectedSquare = null;
 let legalMovesForSelected = [];
 let swapMode = false;
 let pendingPromotion = null;   // { from, to }
-let moveLogEntries = [];
 let currentRoomCode = null;
-let playerName = "Player";
 let botLevel = 3;
+let lastMode = 'bot';          // remember for "Play Again"
+let lastBotLevel = 3;
+
+// ── persisted player name ──
+let playerName = (localStorage.getItem('swapchess_name') || '').slice(0, 20);
 
 // ════════════════════════════════════════════════════════════
 //  LANDING UI
 // ════════════════════════════════════════════════════════════
+function initLanding() {
+  const nameInput = document.getElementById('player-name-input');
+  if (playerName) nameInput.value = playerName;
+  nameInput.addEventListener('input', () => {
+    playerName = nameInput.value.trim().slice(0, 20);
+    localStorage.setItem('swapchess_name', playerName);
+  });
+
+  document.querySelectorAll('.level-btn').forEach(b => {
+    b.addEventListener('click', () => selectLevel(parseInt(b.dataset.level)));
+  });
+}
+
 function selectLevel(level) {
   botLevel = level;
   document.querySelectorAll('.level-btn').forEach(b => {
     b.classList.toggle('active', parseInt(b.dataset.level) === level);
   });
 }
-document.querySelectorAll('.level-btn').forEach(b => {
-  b.addEventListener('click', () => selectLevel(parseInt(b.dataset.level)));
-});
+
+function getPlayerName() {
+  return playerName || 'Player';
+}
 
 async function startBotGame() {
+  lastMode = 'bot';
+  lastBotLevel = botLevel;
   const res = await fetch('/api/create-room', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
@@ -184,6 +239,7 @@ async function startBotGame() {
 }
 
 async function showCreateRoom() {
+  lastMode = 'multiplayer';
   const res = await fetch('/api/create-room', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
@@ -200,6 +256,7 @@ async function showCreateRoom() {
 function cancelRoom() {
   if (ws) { ws.close(); ws = null; }
   document.getElementById('create-panel').style.display = 'none';
+  currentRoomCode = null;
 }
 
 function showJoinRoom() {
@@ -218,13 +275,31 @@ async function joinRoom() {
   const data = await res.json();
   if (!data.exists) { toast('Room not found', true); return; }
   if (data.full) { toast('Room is full', true); return; }
+  lastMode = 'multiplayer';
   connectToRoom(code);
+}
+
+function copyRoomCode() {
+  if (!currentRoomCode) return;
+  const done = () => toast('Room code copied ✓');
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(currentRoomCode).then(done).catch(() => fallbackCopy(currentRoomCode, done));
+  } else {
+    fallbackCopy(currentRoomCode, done);
+  }
+}
+function fallbackCopy(text, cb) {
+  const t = document.createElement('textarea');
+  t.value = text; document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); cb(); } catch (e) {}
+  document.body.removeChild(t);
 }
 
 // ════════════════════════════════════════════════════════════
 //  WEBSOCKET
 // ════════════════════════════════════════════════════════════
 function connectToRoom(roomCode, waitForOpponent = false) {
+  currentRoomCode = roomCode;
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
   ws = new WebSocket(`${proto}://${location.host}/ws/${roomCode}`);
 
@@ -232,10 +307,7 @@ function connectToRoom(roomCode, waitForOpponent = false) {
     ws.send(JSON.stringify({ type: 'set_name', name: getPlayerName() }));
   };
 
-  ws.onmessage = (e) => {
-    const msg = JSON.parse(e.data);
-    handleMessage(msg);
-  };
+  ws.onmessage = (e) => handleMessage(JSON.parse(e.data));
 
   ws.onerror = () => toast('Connection error', true);
   ws.onclose = () => {
@@ -245,18 +317,12 @@ function connectToRoom(roomCode, waitForOpponent = false) {
   };
 }
 
-function getPlayerName() {
-  return playerName || 'Player';
-}
-
 function handleMessage(msg) {
   switch (msg.type) {
     case 'welcome':
       myColor = msg.color;
       currentRoomCode = msg.room_code;
-      if (msg.mode === 'bot') {
-        enterGame();
-      }
+      if (msg.mode === 'bot') enterGame();
       break;
 
     case 'opponent_joined':
@@ -283,7 +349,7 @@ function handleMessage(msg) {
       showResult(
         msg.winner === myColor ? '👑' : '🏳️',
         msg.winner === myColor ? 'Victory!' : 'Defeated',
-        `${msg.loser} resigned`
+        `${(gameState?.player_names?.[msg.loser]) || msg.loser} resigned`
       );
       break;
 
@@ -298,12 +364,21 @@ function enterGame() {
   document.getElementById('game').classList.add('active');
   document.getElementById('create-panel').style.display = 'none';
   document.getElementById('join-panel').style.display = 'none';
-  if (currentRoomCode && gameState?.mode === 'multiplayer') {
-    document.getElementById('room-code-badge').textContent = `Room: ${currentRoomCode}`;
+  document.getElementById('result-overlay').classList.remove('show');
+
+  const badge = document.getElementById('room-code-badge');
+  if (currentRoomCode && lastMode === 'multiplayer') {
+    badge.textContent = `⧉ ${currentRoomCode}`;
+    badge.style.display = '';
+  } else {
+    badge.style.display = 'none';
   }
+  document.getElementById('resign-btn').textContent = lastMode === 'bot' ? 'Leave' : 'Resign';
+
   swapMode = false;
-  moveLogEntries = [];
+  lastLoggedMove = null;
   document.getElementById('move-log').innerHTML = '';
+  updateSwapToggle();
 }
 
 // ════════════════════════════════════════════════════════════
@@ -313,6 +388,8 @@ const PIECE_TYPE_MAP = {
   'K': 'king',   'Q': 'queen',  'R': 'rook',
   'B': 'bishop', 'N': 'knight', 'P': 'pawn',
 };
+const PIECE_VALUE = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
+const START_COUNT = { pawn: 8, knight: 2, bishop: 2, rook: 2, queen: 1, king: 1 };
 
 // Pre-warm image cache so pieces appear instantly
 const _pieceImgCache = {};
@@ -347,39 +424,29 @@ function renderBoard() {
   const files = flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
   const ranks = flipped ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
 
-  // Which squares to highlight
   const lastMoveSquares = new Set();
   if (gameState.last_move_uci) {
     lastMoveSquares.add(gameState.last_move_uci.slice(0, 2));
     lastMoveSquares.add(gameState.last_move_uci.slice(2, 4));
   }
-  if (gameState.last_swap) {
-    gameState.last_swap.forEach(s => lastMoveSquares.add(s));
-  }
+  if (gameState.last_swap) gameState.last_swap.forEach(s => lastMoveSquares.add(s));
 
-  // Find king in check
   let checkKingSq = null;
   if (gameState.in_check) {
-    const kingColor = gameState.turn === 'white' ? 'white' : 'black';
+    const kingColor = gameState.turn;
     for (const [sq, p] of Object.entries(gameState.pieces)) {
       if (p.type === 'king' && p.color === kingColor) { checkKingSq = sq; break; }
     }
   }
 
-  // Legal move targets (normal)
   const moveTargets = new Set(legalMovesForSelected.map(m => m.slice(2, 4)));
 
-  // Valid swap targets (pawn squares)
   const swapTargets = new Set();
   const swapSources = new Set();
   if (swapMode && gameState.valid_swaps) {
     if (selectedSquare) {
-      // Highlight pawn targets for selected piece
-      gameState.valid_swaps
-        .filter(s => s.from === selectedSquare)
-        .forEach(s => swapTargets.add(s.to));
+      gameState.valid_swaps.filter(s => s.from === selectedSquare).forEach(s => swapTargets.add(s.to));
     } else {
-      // Highlight all swappable pieces
       gameState.valid_swaps.forEach(s => { swapSources.add(s.from); swapTargets.add(s.to); });
     }
   }
@@ -392,7 +459,6 @@ function renderBoard() {
       div.className = `sq ${isLight ? 'light' : 'dark'}`;
       div.dataset.sq = sq;
 
-      // Coordinates
       if (file === (flipped ? 7 : 0)) {
         const r = document.createElement('span');
         r.className = 'coord-rank';
@@ -406,7 +472,6 @@ function renderBoard() {
         div.appendChild(f);
       }
 
-      // Highlights
       if (sq === selectedSquare) div.classList.add('selected');
       if (lastMoveSquares.has(sq)) div.classList.add('last-move');
       if (sq === checkKingSq) div.classList.add('in-check');
@@ -414,18 +479,13 @@ function renderBoard() {
       if (swapMode) {
         if (selectedSquare && swapTargets.has(sq)) div.classList.add('swap-hint');
         else if (!selectedSquare && swapSources.has(sq)) div.classList.add('swap-hint');
-      } else {
-        if (moveTargets.has(sq)) {
-          div.classList.add('move-hint');
-          if (gameState.pieces[sq]) div.classList.add('capture-hint');
-        }
+      } else if (moveTargets.has(sq)) {
+        div.classList.add('move-hint');
+        if (gameState.pieces[sq]) div.classList.add('capture-hint');
       }
 
-      // Piece
       const piece = gameState.pieces[sq];
-      if (piece) {
-        div.appendChild(makePieceImg(piece.symbol));
-      }
+      if (piece) div.appendChild(makePieceImg(piece.symbol));
 
       div.addEventListener('click', () => handleSquareClick(sq));
       board.appendChild(div);
@@ -440,23 +500,15 @@ function handleSquareClick(sq) {
   if (!gameState || gameState.result) return;
   if (gameState.turn !== myColor) return;
 
-  if (swapMode) {
-    handleSwapClick(sq);
-    return;
-  }
+  if (swapMode) { handleSwapClick(sq); return; }
 
   const piece = gameState.pieces[sq];
 
-  // If clicking a target square
   if (selectedSquare && legalMovesForSelected.length > 0) {
     const matchingMoves = legalMovesForSelected.filter(m => m.slice(2, 4) === sq);
     if (matchingMoves.length > 0) {
-      // Check promotion
       const move = matchingMoves[0];
-      if (isPromotion(move)) {
-        promptPromotion(selectedSquare, sq);
-        return;
-      }
+      if (isPromotion(move)) { promptPromotion(selectedSquare, sq); return; }
       sendMove(move);
       selectedSquare = null;
       legalMovesForSelected = [];
@@ -464,7 +516,6 @@ function handleSquareClick(sq) {
     }
   }
 
-  // Select own piece
   if (piece && piece.color === myColor) {
     selectedSquare = sq;
     legalMovesForSelected = [];
@@ -481,20 +532,14 @@ function handleSwapClick(sq) {
   const piece = gameState.pieces[sq];
 
   if (!selectedSquare) {
-    // Select a non-pawn own piece
     if (piece && piece.color === myColor && piece.type !== 'pawn') {
       const hasSwaps = gameState.valid_swaps?.some(s => s.from === sq);
-      if (hasSwaps) {
-        selectedSquare = sq;
-        renderBoard();
-      } else {
-        toast('No valid swaps for that piece', true);
-      }
+      if (hasSwaps) { selectedSquare = sq; renderBoard(); }
+      else toast('No valid swaps for that piece', true);
     } else if (piece && piece.color === myColor && piece.type === 'pawn') {
-      toast('Select a non-pawn piece to swap', true);
+      toast('Select a non-pawn piece first', true);
     }
   } else {
-    // Select a pawn target
     if (piece && piece.color === myColor && piece.type === 'pawn') {
       const valid = gameState.valid_swaps?.some(s => s.from === selectedSquare && s.to === sq);
       if (valid) {
@@ -506,8 +551,12 @@ function handleSwapClick(sq) {
       } else {
         toast('Invalid swap target', true);
       }
+    } else if (piece && piece.color === myColor && piece.type !== 'pawn') {
+      // Switch selection to another swappable piece
+      const hasSwaps = gameState.valid_swaps?.some(s => s.from === sq);
+      selectedSquare = hasSwaps ? sq : null;
+      renderBoard();
     } else {
-      // Deselect
       selectedSquare = null;
       renderBoard();
     }
@@ -562,8 +611,75 @@ function toggleSwapMode() {
 
 function updateSwapToggle() {
   const el = document.getElementById('swap-toggle');
+  const fab = document.getElementById('swap-fab');
   el.classList.toggle('active', swapMode);
-  el.querySelector('.sub').textContent = swapMode ? 'Select a piece to swap' : 'Click to activate';
+  fab.classList.toggle('active', swapMode);
+  const sub = swapMode ? 'Select a piece to swap' : 'Click or press S';
+  document.getElementById('swap-sub').textContent = sub;
+  document.getElementById('swap-fab-label').textContent = swapMode ? 'Swapping…' : 'Swap Mode';
+
+  const isMyTurn = gameState && gameState.turn === myColor && !gameState.result;
+  const hasSwaps = gameState?.valid_swaps?.length > 0;
+  const enabled = isMyTurn && (hasSwaps || swapMode);
+  el.classList.toggle('disabled', !enabled);
+  fab.classList.toggle('disabled', !enabled);
+}
+
+// ════════════════════════════════════════════════════════════
+//  CAPTURED PIECES / MATERIAL
+// ════════════════════════════════════════════════════════════
+const CAP_ORDER = ['queen','rook','bishop','knight','pawn'];
+const CAP_GLYPH = {
+  white: { queen:'♕', rook:'♖', bishop:'♗', knight:'♘', pawn:'♙' },
+  black: { queen:'♛', rook:'♜', bishop:'♝', knight:'♞', pawn:'♟' },
+};
+
+function computeCaptured() {
+  // Count remaining pieces per color, derive what's missing from the start.
+  const remaining = { white: {}, black: {} };
+  for (const p of Object.values(gameState.pieces)) {
+    remaining[p.color][p.type] = (remaining[p.color][p.type] || 0) + 1;
+  }
+  const lost = { white: {}, black: {} };
+  let scoreW = 0, scoreB = 0;
+  for (const color of ['white','black']) {
+    for (const [type, start] of Object.entries(START_COUNT)) {
+      const missing = Math.max(0, start - (remaining[color][type] || 0));
+      if (missing > 0) lost[color][type] = missing;
+      const pts = missing * PIECE_VALUE[type];
+      if (color === 'white') scoreB += pts; else scoreW += pts;
+    }
+  }
+  return { lost, scoreW, scoreB };
+}
+
+function renderCaptured() {
+  const { lost, scoreW, scoreB } = computeCaptured();
+  const oppColor = myColor === 'white' ? 'black' : 'white';
+
+  // Top bar = opponent: show pieces THEY lost (captured by me) + their score.
+  fillCaptured('top-captured', lost[oppColor], oppColor);
+  fillCaptured('bot-captured', lost[myColor], myColor);
+
+  const myScore = myColor === 'white' ? scoreW : scoreB;
+  const oppScore = myColor === 'white' ? scoreB : scoreW;
+  const diff = myScore - oppScore;
+  document.getElementById('bot-material').textContent = diff > 0 ? `+${diff}` : '';
+  document.getElementById('top-material').textContent = diff < 0 ? `+${-diff}` : '';
+}
+
+function fillCaptured(elId, lostMap, color) {
+  const el = document.getElementById(elId);
+  el.innerHTML = '';
+  for (const type of CAP_ORDER) {
+    const n = lostMap[type] || 0;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.className = 'cap-piece';
+      s.textContent = CAP_GLYPH[color][type];
+      el.appendChild(s);
+    }
+  }
 }
 
 // ════════════════════════════════════════════════════════════
@@ -590,42 +706,43 @@ function updateUI() {
   const isMyTurn = gameState.turn === myColor;
   const isOppTurn = gameState.turn === oppColor;
 
-  if (isOppTurn) {
+  if (isOppTurn && !gameState.result) {
     topBar.classList.add('active');
     if (gameState.in_check) topBar.classList.add('in-check');
-    topBar.querySelector('.turn-indicator').textContent = '● In check' in gameState && gameState.in_check ? '● Check!' : '● Their turn';
+    document.getElementById('top-turn').textContent = gameState.in_check ? '● Check!' : '● Their turn';
   }
-  if (isMyTurn) {
+  if (isMyTurn && !gameState.result) {
     botBar.classList.add('active');
     if (gameState.in_check) botBar.classList.add('in-check');
-    botBar.querySelector('.turn-indicator').textContent = gameState.in_check ? '● Check!' : '● Your turn';
+    document.getElementById('bot-turn').textContent = gameState.in_check ? '● Check!' : '● Your turn';
   }
+
+  renderCaptured();
 
   // Status
   const statusEl = document.getElementById('status-text');
   if (gameState.result) {
     const results = {
-      checkmate: `Checkmate! ${gameState.turn === myColor ? 'You lost' : 'You won'}!`,
-      stalemate: 'Stalemate — Draw',
-      draw_material: 'Insufficient material — Draw',
-      draw_75: '75-move rule — Draw',
-      draw_repetition: 'Fivefold repetition — Draw',
+      checkmate: `Checkmate — ${gameState.turn === myColor ? 'you lost' : 'you won'}!`,
+      stalemate: 'Stalemate — draw',
+      draw_material: 'Insufficient material — draw',
+      draw_75: '75-move rule — draw',
+      draw_repetition: 'Fivefold repetition — draw',
     };
-    const msg = results[gameState.result] || 'Game over';
-    statusEl.textContent = msg;
+    statusEl.textContent = results[gameState.result] || 'Game over';
     statusEl.className = 'status-text highlight';
 
     setTimeout(() => {
       const isWin = (gameState.result === 'checkmate' && gameState.turn !== myColor);
       const isDraw = gameState.result !== 'checkmate';
       showResult(
-        isWin ? '♛' : isDraw ? '🤝' : '♟',
+        isWin ? '👑' : isDraw ? '🤝' : '♟',
         isWin ? 'Victory!' : isDraw ? 'Draw' : 'Defeated',
         results[gameState.result] || ''
       );
-    }, 800);
+    }, 700);
   } else if (gameState.in_check) {
-    statusEl.textContent = `${gameState.turn === myColor ? 'You are' : 'Opponent is'} in check!`;
+    statusEl.textContent = `${isMyTurn ? 'You are' : 'Opponent is'} in check!`;
     statusEl.className = 'status-text error';
   } else if (isMyTurn) {
     const swaps = gameState.valid_swaps?.length || 0;
@@ -636,12 +753,10 @@ function updateUI() {
     statusEl.className = 'status-text';
   }
 
-  // Swap panel visibility
   if (!isMyTurn || gameState.result) {
-    if (swapMode) { swapMode = false; updateSwapToggle(); }
+    if (swapMode) { swapMode = false; }
   }
-
-  // Move log — append latest move
+  updateSwapToggle();
   appendMoveLog();
 }
 
@@ -662,7 +777,6 @@ function appendMoveLog() {
 
   const mv = document.createElement('span');
   mv.className = 'mv';
-
   if (gameState.last_swap) {
     mv.classList.add('swap-move');
     mv.textContent = `${gameState.last_swap[0]}→${gameState.last_swap[1]}`;
@@ -680,6 +794,7 @@ function showResult(icon, title, sub) {
   document.getElementById('result-icon').textContent = icon;
   document.getElementById('result-title').textContent = title;
   document.getElementById('result-sub').textContent = sub;
+  document.getElementById('result-again').style.display = (lastMode === 'bot') ? '' : 'none';
   document.getElementById('result-overlay').classList.add('show');
 }
 
@@ -687,8 +802,19 @@ function showResult(icon, title, sub) {
 //  ACTIONS
 // ════════════════════════════════════════════════════════════
 function resignOrLeave() {
-  if (ws) ws.send(JSON.stringify({ type: 'resign' }));
+  if (lastMode === 'multiplayer' && ws && gameState && !gameState.result) {
+    ws.send(JSON.stringify({ type: 'resign' }));
+  }
   backToMenu();
+}
+
+function playAgain() {
+  document.getElementById('result-overlay').classList.remove('show');
+  if (ws) { ws.close(); ws = null; }
+  gameState = null; selectedSquare = null; legalMovesForSelected = [];
+  swapMode = false; lastLoggedMove = null;
+  botLevel = lastBotLevel;
+  startBotGame();
 }
 
 function backToMenu() {
@@ -702,8 +828,8 @@ function backToMenu() {
   selectedSquare = null;
   legalMovesForSelected = [];
   swapMode = false;
-  moveLogEntries = [];
   lastLoggedMove = null;
+  currentRoomCode = null;
 }
 
 // ════════════════════════════════════════════════════════════
@@ -715,7 +841,7 @@ function toast(msg, isError = false) {
   el.textContent = msg;
   el.className = 'show' + (isError ? ' error' : '');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.className = ''; }, 2800);
+  toastTimer = setTimeout(() => { el.className = ''; }, 2600);
 }
 
 // ════════════════════════════════════════════════════════════
@@ -729,14 +855,19 @@ document.addEventListener('keydown', e => {
     updateSwapToggle();
     renderBoard();
   }
-  if (e.key === 's' || e.key === 'S') {
+  if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey) {
+    if (document.activeElement?.tagName === 'INPUT') return;
     if (document.getElementById('game').classList.contains('active')) {
+      e.preventDefault();
       toggleSwapMode();
     }
   }
 });
 
-// Enter key on join input
+// ════════════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════════════
+initLanding();
 document.getElementById('join-code-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') joinRoom();
 });

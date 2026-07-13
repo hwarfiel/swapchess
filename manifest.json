@@ -1,17 +1,26 @@
 {
   "name": "SwapChess",
   "short_name": "SwapChess",
-  "description": "Chess, with a twist of sacrifice!",
+  "description": "Chess, with a twist of sacrifice — swap a piece with your own pawn.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#317EFB",
+  "orientation": "any",
+  "background_color": "#0c0c10",
+  "theme_color": "#c9a84c",
+  "categories": ["games", "board"],
   "icons": [
     {
       "src": "/static/logo.png",
-      "sizes": "192x192",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/static/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
