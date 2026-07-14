@@ -27,13 +27,15 @@ self.addEventListener('activate', event => {
 });
 
 // Fetch strategy:
-//  - Never touch API calls or WebSocket upgrades — always go to the network.
+//  - Never touch API calls, WebSocket upgrades, or cross-origin requests —
+//    always go to the network.
 //  - Everything else: network-first, falling back to cache when offline.
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
 
-  if (request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) {
+  if (request.method !== 'GET' || url.origin !== self.location.origin ||
+      url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) {
     return; // let the browser handle it normally
   }
 
