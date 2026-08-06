@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c10">
+<meta name="description" content="About SwapChess — who makes it, how the chess variant came about, how the site is built, and how to get in touch.">
+<meta name="google-adsense-account" content="ca-pub-2643376398329095">
+<title>About SwapChess</title>
+<link rel="canonical" href="/about">
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="stylesheet" href="/static/content.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643376398329095" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><img src="/api/piece/white/knight" alt="">SwapChess</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Play</a>
+      <a href="/how-to-play">How to Play</a>
+      <a href="/strategy">Strategy</a>
+      <a href="/about" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>About SwapChess</h1>
+  <p class="lede">A small chess variant, free to play, with no accounts and no sign-up.</p>
+
+  <h2>What this is</h2>
+
+  <p>SwapChess is a chess variant built around one added rule. On your turn you may sacrifice one of
+  your own pawns and teleport any other one of your pieces onto that pawn's square. Everything else
+  is standard chess.</p>
+
+  <p>The rule came out of a simple observation: in chess, a badly-placed piece often stays badly
+  placed for the whole game, and there is nothing you can do about it. A bishop on the wrong colour
+  complex, a knight stranded on the rim, a rook that never finds an open file. The SwapMove gives you
+  a way out, but charges you a pawn for it — and because pawns are finite and never come back, the
+  decision is a real one every time.</p>
+
+  <p>It turns out to change the game more than expected. Closed positions stop being closed, because
+  swaps ignore blockers entirely. King safety has to be re-learned, because any enemy pawn near your
+  king is a landing pad for any enemy piece. Pawn structure becomes a network of destinations rather
+  than just a wall. Most of that is written up on the
+  <a href="/strategy">strategy page</a>.</p>
+
+  <h2>How to play</h2>
+
+  <p>You can play against a bot at three difficulty levels, or against another person by sharing a
+  six-character room code. There is nothing to install, no account to create, and nothing to pay.
+  The full rules are on the <a href="/how-to-play">how to play</a> page.</p>
+
+  <a class="cta" href="/">Start a game →</a>
+
+  <h2>How it is built</h2>
+
+  <p>SwapChess is a small open project. The server is Python, using FastAPI, with WebSockets
+  carrying the live game state between players. Move legality, check detection and the draw rules
+  are handled by the <a href="https://python-chess.readthedocs.io/" rel="noopener">python-chess</a>
+  library, so the underlying chess rules are the standard ones rather than a home-grown
+  approximation. The SwapMove is layered on top: it is validated by simulating the resulting
+  position and rejecting anything that leaves your own king in check.</p>
+
+  <p>Where <a href="https://stockfishchess.org/" rel="noopener">Stockfish</a> is available on the
+  server, the bot uses it for its normal moves with search depth scaled to the difficulty setting.
+  Its swap decisions are separate and deliberately unpolished — the engine does not understand the
+  variant, so swaps are chosen heuristically. That is an honest limitation rather than a design
+  choice, and it is the main thing that would improve with more work.</p>
+
+  <p>The front end is plain HTML, CSS and JavaScript with no framework. Piece graphics are SVGs
+  rendered server-side. The site is installable as a progressive web app and keeps a cached shell so
+  the interface still loads without a connection, though live games obviously need one.</p>
+
+  <h2>Data and privacy</h2>
+
+  <p>There are no user accounts and no database. Games live in the server's memory while they are
+  being played and disappear when they end. Your display name is stored in your own browser so you
+  do not have to retype it, and it is sent to the server only for the duration of a game. The
+  <a href="/privacy">privacy policy</a> sets out exactly what is stored, what third parties are
+  involved, and what advertising cookies are used.</p>
+
+  <h2>Advertising</h2>
+
+  <p>This site is free and is supported by advertising through Google AdSense. Ads appear only on
+  the written pages — this one, the rules and the strategy article. There are deliberately no ads on
+  the game screen itself: an ad next to a chessboard is an ad that gets clicked by accident, which
+  is bad for you and against Google's rules. Ads are clearly labelled where they appear.</p>
+
+  <h2>Contact</h2>
+
+  <p>Bug reports, rule arguments, and suggestions are all welcome. The bot's swap logic in
+  particular could be much better, and if you have a position where the rules produced something
+  surprising, that is worth hearing about.</p>
+
+  <p>Email: <a href="mailto:haydenwarfield19@gmail.com">haydenwarfield19@gmail.com</a></p>
+
+  <p>SwapChess is operated by Hayden Warfield. Enquiries about the site, its content, its privacy
+  practices or its advertising can all go to the address above.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Play</a>
+      <a href="/how-to-play">How to Play</a>
+      <a href="/strategy">Strategy</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+    </nav>
+    <div class="footer-meta">
+      © 2026 SwapChess · Contact:
+      <a href="mailto:haydenwarfield19@gmail.com">haydenwarfield19@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/ads.js" defer></script>
+</body>
+</html>

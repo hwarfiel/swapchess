@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c10">
+<meta name="description" content="Complete rules for SwapChess: standard chess plus the SwapMove, where you sacrifice one of your own pawns to teleport another piece onto its square.">
+<meta name="google-adsense-account" content="ca-pub-2643376398329095">
+<title>How to Play SwapChess — Full Rules and Examples</title>
+<link rel="canonical" href="/how-to-play">
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="stylesheet" href="/static/content.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643376398329095" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><img src="/api/piece/white/knight" alt="">SwapChess</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Play</a>
+      <a href="/how-to-play" aria-current="page">How to Play</a>
+      <a href="/strategy">Strategy</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>How to Play SwapChess</h1>
+  <p class="lede">Everything from standard chess still applies. One extra rule changes all of it.</p>
+
+  <p>SwapChess is ordinary chess with a single addition called the <strong>SwapMove</strong>. If you
+  already know how the pieces move, you know 95% of this game. The remaining 5% is what makes your
+  pawns worth far more than one point each — and what makes a bad position recoverable in a way it
+  never is in classical chess.</p>
+
+  <p>This page covers the SwapMove in full: the exact legality conditions, how it interacts with
+  check, promotion, castling and the draw rules, and a set of worked examples.</p>
+
+  <h2>The SwapMove in one sentence</h2>
+
+  <blockquote>
+    <p>On your turn, instead of making a normal move, you may remove one of your own pawns from the
+    board and teleport any one of your other pieces onto the square that pawn was standing on.</p>
+  </blockquote>
+
+  <p>Read that carefully, because two details trip up almost everyone at first:</p>
+
+  <ul>
+    <li><strong>It is not a swap of positions.</strong> The name is a slight lie. The pawn does not
+    move to where your piece was. The pawn is <em>gone</em> — captured, removed, off the board — and
+    your piece takes its place. The square your piece came from is left empty.</li>
+    <li><strong>It costs your entire turn.</strong> A SwapMove is your move. You do not also get to
+    move a piece normally.</li>
+  </ul>
+
+  <p>So every SwapMove is a real sacrifice. You are paying a pawn for a teleport.</p>
+
+  <h2>Legality conditions</h2>
+
+  <p>A SwapMove is legal if and only if all of the following hold:</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th>Condition</th><th>Detail</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>It is your turn</td>
+        <td>Same as any other move.</td>
+      </tr>
+      <tr>
+        <td>The moving piece is yours and is <em>not</em> a pawn</td>
+        <td>King, queen, rook, bishop and knight are all eligible. A pawn cannot be the teleporting
+        piece.</td>
+      </tr>
+      <tr>
+        <td>The destination holds one of <em>your own</em> pawns</td>
+        <td>You cannot swap onto an enemy pawn, an empty square, or one of your non-pawn pieces.</td>
+      </tr>
+      <tr>
+        <td>Your king is not in check after the swap</td>
+        <td>Checked exactly like a normal move. If the swap would expose your king, or fails to get
+        you out of an existing check, the move is rejected.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Notice what is <em>not</em> on that list. There is no distance limit, no line-of-sight
+  requirement, and no restriction on what is in between. A knight on b1 can teleport to a pawn on
+  h7 in a single move. Blocked positions do not block a SwapMove.</p>
+
+  <div class="callout">
+    <div class="callout-title">Yes, the king can swap</div>
+    <p>The king counts as a non-pawn piece, so it can teleport onto one of your pawns. This is the
+    single most surprising consequence of the rule: a king trapped on a back rank can relocate to
+    the far side of the board in one move, provided it does not land in check. It is also a
+    fantastic way to lose, because the pawn you just removed was probably part of the shelter you
+    were relying on.</p>
+  </div>
+
+  <h2>Interaction with the standard rules</h2>
+
+  <h3>Check and checkmate</h3>
+  <p>A SwapMove is a legal escape from check if it resolves the check — by blocking the checking
+  line, by moving the king to safety, or by placing a piece where it interposes. Conversely, a
+  SwapMove can deliver check and can deliver checkmate. Teleporting a queen next to a cornered king
+  is a perfectly ordinary way to end a game here.</p>
+
+  <p>Because swaps ignore blockers, "my king is safe, nothing can reach it" is a much weaker
+  statement in SwapChess than in chess. Anything your opponent owns is one pawn away from any pawn
+  they own.</p>
+
+  <h3>Promotion</h3>
+  <p>Promotion is unchanged: a pawn that reaches the eighth rank promotes as normal, and you pick
+  the piece. But a SwapMove never promotes anything. A rook that teleports onto a pawn sitting on
+  the seventh rank is still a rook, and it does not promote if it later reaches the eighth by a
+  normal move — only pawns promote.</p>
+
+  <p>There is a trap here worth naming: if you swap a piece onto your own advanced passed pawn, you
+  have just destroyed the pawn that was about to become a queen. Check whether the pawn you are
+  spending is the most valuable thing you own.</p>
+
+  <h3>Castling</h3>
+  <p>Castling rights follow the pieces. If you teleport your king off e1, or a rook off a1 or h1,
+  you lose the ability to castle on that side, exactly as if you had moved them normally.</p>
+
+  <h3>En passant</h3>
+  <p>A SwapMove clears any en passant opportunity, the same way any non-pawn move does. If your
+  opponent has just played a double pawn push and you respond with a swap, the en passant capture
+  is no longer available to you next turn.</p>
+
+  <h3>Draws and the move clocks</h3>
+  <p>A SwapMove advances the move counter like any other move. It increments the halfmove clock
+  rather than resetting it, so a long series of swaps still counts toward the 75-move rule. All the
+  standard draw conditions apply: stalemate, insufficient material, the 75-move rule and fivefold
+  repetition.</p>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-slot=""
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <h2>Worked examples</h2>
+
+  <h3>1. The long-range knight</h3>
+  <p>Your knight sits on b1. Your opponent's king is castled kingside behind pawns on f7, g7 and
+  h7, and you have a pawn on g6 that has been sitting there doing nothing. Swap: the g6 pawn comes
+  off, the knight lands on g6. That knight is now forking whatever sits on e7 and f8, and it took
+  one move to get there instead of four.</p>
+  <p>Cost: one pawn. Benefit: a knight in the opponent's camp, immediately, with no route to block.</p>
+
+  <h3>2. Emergency defence</h3>
+  <p>Your king is under pressure and your queenside pieces are hopelessly far away. You have a pawn
+  on f2 in front of your king. Swap your undeveloped a1 rook onto f2 — the rook is now defending the
+  king's immediate neighbourhood, and the attacking lines that ran through f2 now run into a rook.</p>
+  <p>Note the trade-off: you removed a shelter pawn to place a defender. Sometimes that is a
+  net loss. Count the resulting attackers and defenders before you commit.</p>
+
+  <h3>3. The bishop that changes colour</h3>
+  <p>Your dark-squared bishop is useless — every target is on a light square. In classical chess
+  you are stuck with it forever. Here, if you have a pawn standing on any light square, one
+  SwapMove puts your bishop on light squares permanently. This is a genuinely unique resource and
+  one of the strongest justifications for spending a pawn.</p>
+
+  <h3>4. Escaping a bind</h3>
+  <p>Your pieces are cramped behind your own pawn chain and you have no useful moves. Swaps ignore
+  blockers entirely, so a locked position is never truly locked. Spend a pawn from the chain and
+  jump a piece to the other side of it.</p>
+
+  <h2>Using the interface</h2>
+
+  <ol>
+    <li>Click <strong>Swap Mode</strong> in the sidebar, or press <code>S</code>. On mobile the
+    button sits directly under the board.</li>
+    <li>Squares holding a piece you can legally swap are highlighted in blue.</li>
+    <li>Click the piece you want to teleport. The highlights update to show which of your pawns it
+    may land on.</li>
+    <li>Click the destination pawn. The swap executes immediately.</li>
+    <li>Press <code>Escape</code> at any point to cancel and go back to normal moves.</li>
+  </ol>
+
+  <p>The status panel tells you how many swaps are currently available to you. If it says zero, the
+  Swap Mode button is disabled — that usually means you have no pawns left, no non-pawn pieces
+  left, or every candidate swap would leave your king in check.</p>
+
+  <p>In the move history, swaps are logged as <code>from→to</code> in blue to distinguish them from
+  normal moves, which are recorded in standard coordinate notation.</p>
+
+  <h2>Playing against the bot</h2>
+
+  <p>Three difficulty levels are available. Where Stockfish is installed on the server, the bot uses
+  it for its normal moves, with search depth scaled by the difficulty you pick; otherwise it falls
+  back to a heuristic that favours captures.</p>
+
+  <p>Either way, the bot will occasionally choose a SwapMove instead of a normal move — roughly one
+  turn in seven when a legal swap exists. It picks among available swaps without deep evaluation, so
+  its swaps are unpredictable rather than precise. Do not assume a bot swap was clever; check what
+  it actually threatens.</p>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-slot=""
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <h2>Multiplayer</h2>
+
+  <p>Choose <strong>Create Room</strong> to generate a six-character code, then send that code to
+  someone. They choose <strong>Join Room</strong>, enter it, and the game begins. The player who
+  creates the room plays White. Games are held in server memory only and are not saved — closing
+  the tab ends the game.</p>
+
+  <p>Your display name is stored in your own browser so you do not have to retype it. Nothing else
+  about your games is retained. See the <a href="/privacy">privacy policy</a> for details.</p>
+
+  <a class="cta" href="/">Play SwapChess →</a>
+
+  <p style="margin-top:1.6rem">Once the rules are clear, the interesting question is when a
+  teleport is actually worth a pawn. That is covered in
+  <a href="/strategy">SwapMove strategy</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Play</a>
+      <a href="/how-to-play">How to Play</a>
+      <a href="/strategy">Strategy</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+    </nav>
+    <div class="footer-meta">
+      © 2026 SwapChess · Contact:
+      <a href="mailto:haydenwarfield19@gmail.com">haydenwarfield19@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/ads.js" defer></script>
+</body>
+</html>
