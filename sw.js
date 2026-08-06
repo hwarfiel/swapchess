@@ -1,11 +1,16 @@
-const CACHE_NAME = 'swapchess-cache-v2';
+const CACHE_NAME = 'swapchess-cache-v3';
 const urlsToCache = [
   '/',
   '/manifest.json',
   '/script.js',
   '/static/stylesheet.css',
+  '/static/content.css',
   '/static/logo.png',
 ];
+
+// Files that exist for crawlers and ad networks. They must always reflect what
+// the server currently says, so they never go through the cache.
+const BYPASS_PATHS = ['/ads.txt', '/robots.txt', '/sitemap.xml'];
 
 // Install: pre-cache the app shell. Use individual requests via allSettled so
 // one failure doesn't reject the whole install (addAll is all-or-nothing).
@@ -35,7 +40,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
 
   if (request.method !== 'GET' || url.origin !== self.location.origin ||
-      url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) {
+      url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/') ||
+      BYPASS_PATHS.indexOf(url.pathname) !== -1) {
     return; // let the browser handle it normally
   }
 

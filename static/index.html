@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0c0c10">
-<meta name="description" content="Chess, with a twist of sacrifice — swap any piece with one of your own pawns.">
+<meta name="description" content="Play SwapChess free — chess with one extra rule: sacrifice a pawn to teleport any of your pieces onto its square. Play the bot or a friend, no sign-up.">
 <meta name="google-adsense-account" content="ca-pub-2643376398329095">
-<title>SwapChess</title>
+<title>SwapChess — Chess With a Twist of Sacrifice</title>
+<link rel="canonical" href="/">
 <link rel="icon" type="image/png" href="/static/logo.png">
 <link rel="apple-touch-icon" href="/static/logo.png">
 <link rel="manifest" href="/manifest.json">
@@ -14,7 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643376398329095" crossorigin="anonymous"></script>
+<!-- No adsbygoogle.js on this page by design.  This document contains the
+     playable board, the swap controls and the result/promotion dialogs, and
+     AdSense prohibits ads placed beside interactive controls or inside a
+     dialog.  Loading Auto Ads here would let Google inject units into exactly
+     those places, and into the hidden .screen containers.  Ads are served only
+     on the static content pages (/how-to-play, /strategy, /about). -->
 <script src="/script.js" defer></script>
 </head>
 <body>
@@ -91,6 +97,42 @@
       <strong>SwapMove:</strong> on your turn, sacrifice one of your pawns to teleport
       any of your other pieces onto that pawn's square.
     </div>
+
+    <section class="landing-about">
+      <h2>Chess with one extra rule</h2>
+      <p>SwapChess is ordinary chess plus a single addition. On your turn, instead of making a
+      normal move, you may remove one of your own pawns from the board and teleport any other one
+      of your pieces onto the square it was standing on. Everything else — check, castling,
+      promotion, the draw rules — works exactly as it does in chess.</p>
+
+      <p>It sounds small and it is not. Swaps ignore blockers entirely, so a closed position is
+      never really closed. A bishop stuck on the wrong colour can change colour complex for the
+      price of a pawn. And because every pawn you spend is a destination you will never have again,
+      your pawn structure stops being a wall and becomes a network of landing pads — for your
+      opponent as much as for you.</p>
+
+      <p>Play the bot at three difficulty levels, or share a six-character room code with a friend.
+      It is free, there is no sign-up, and nothing is saved.</p>
+
+      <p class="landing-links">
+        Read the <a href="/how-to-play">full rules and worked examples</a>, or the guide to
+        <a href="/strategy">when a teleport is actually worth a pawn</a>.
+      </p>
+    </section>
+
+    <footer class="landing-footer">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/how-to-play">How to Play</a>
+        <a href="/strategy">Strategy</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+      <div class="footer-meta">
+        © 2026 SwapChess ·
+        <a href="mailto:haydenwarfield19@gmail.com">haydenwarfield19@gmail.com</a>
+      </div>
+    </footer>
   </div>
 </div>
 

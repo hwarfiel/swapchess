@@ -8,8 +8,8 @@ from typing import Dict, Optional
 import chess
 import chess.engine
 import chess.svg
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, Response, FileResponse
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse, Response, FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 import os
 
@@ -475,6 +475,116 @@ async def service_worker():
 async def script_js():
     return FileResponse(os.path.join(BASE_DIR, "script.js"),
                         media_type="application/javascript")
+
+
+# ── Content pages ──────────────────────────────────────────────────────────
+# Static articles served at clean top-level URLs.  These carry the site's
+# written content and are the only pages that load the AdSense script — the
+# game screen deliberately does not (see the comment in static/index.html).
+
+PAGES = {
+    "how-to-play": "how-to-play.html",
+    "strategy": "strategy.html",
+    "about": "about.html",
+    "privacy": "privacy.html",
+    "terms": "terms.html",
+}
+
+
+def _content_page(slug: str) -> FileResponse:
+    return FileResponse(
+        os.path.join(BASE_DIR, "static", "pages", PAGES[slug]),
+        media_type="text/html",
+    )
+
+
+@app.get("/how-to-play", response_class=HTMLResponse)
+async def page_how_to_play():
+    return _content_page("how-to-play")
+
+
+@app.get("/strategy", response_class=HTMLResponse)
+async def page_strategy():
+    return _content_page("strategy")
+
+
+@app.get("/about", response_class=HTMLResponse)
+async def page_about():
+    return _content_page("about")
+
+
+@app.get("/privacy", response_class=HTMLResponse)
+async def page_privacy():
+    return _content_page("privacy")
+
+
+@app.get("/terms", response_class=HTMLResponse)
+async def page_terms():
+    return _content_page("terms")
+
+
+# ── Crawler / ad-network files ─────────────────────────────────────────────
+
+def _base_url(request: Request) -> str:
+    """Absolute origin for this request, honouring the deployment proxy.
+
+    Railway terminates TLS at its edge and forwards plain HTTP, so
+    request.base_url reports "http://" unless the forwarded headers are
+    trusted. A sitemap advertising http:// URLs for an https:// site gets
+    rejected by Search Console, so read the headers directly rather than
+    depending on uvicorn's --proxy-headers configuration.
+    """
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+    host = request.headers.get("x-forwarded-host") or request.headers.get("host")
+    if not host:
+        return str(request.base_url).rstrip("/")
+    return f"{proto}://{host.split(',')[0].strip()}"
+
+
+# ads.txt MUST be reachable at the site root or AdSense reports "Earnings at
+# risk — you need to fix ads.txt file issues" and unauthorised-seller filtering
+# suppresses bids.  The file lives in the repo root, which StaticFiles (mounted
+# at /static) does not serve, so it needs an explicit route.
+@app.get("/ads.txt", response_class=PlainTextResponse)
+async def ads_txt():
+    return FileResponse(os.path.join(BASE_DIR, "ads.txt"), media_type="text/plain")
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+async def robots_txt(request: Request):
+    # Generated rather than served from a file because the Sitemap directive
+    # must be an absolute URL, and the deployed domain isn't known at build
+    # time. Mediapartners-Google and AdsBot-Google are named explicitly: the
+    # AdSense crawler has to read a page to match ads to its content, and
+    # blocking it yields irrelevant ads.
+    base = _base_url(request)
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n"
+        "\n"
+        "User-agent: Mediapartners-Google\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: AdsBot-Google\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {base}/sitemap.xml\n"
+    )
+
+
+@app.get("/sitemap.xml")
+async def sitemap(request: Request):
+    """Built from the live request host so it stays correct on any domain."""
+    base = _base_url(request)
+    paths = ["/", "/how-to-play", "/strategy", "/about", "/privacy", "/terms"]
+    urls = "".join(f"<url><loc>{base}{p}</loc></url>" for p in paths)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{urls}</urlset>"
+    )
+    return Response(content=xml, media_type="application/xml")
 
 
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")

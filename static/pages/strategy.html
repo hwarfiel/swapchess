@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c10">
+<meta name="description" content="When is a teleport worth a pawn? SwapMove strategy for SwapChess: pawn valuation, king safety, the colour-changing bishop, and common blunders.">
+<meta name="google-adsense-account" content="ca-pub-2643376398329095">
+<title>SwapMove Strategy — When a Teleport Is Worth a Pawn</title>
+<link rel="canonical" href="/strategy">
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="stylesheet" href="/static/content.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643376398329095" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><img src="/api/piece/white/knight" alt="">SwapChess</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Play</a>
+      <a href="/how-to-play">How to Play</a>
+      <a href="/strategy" aria-current="page">Strategy</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>SwapMove Strategy</h1>
+  <p class="lede">A pawn buys you one teleport. Here is how to know whether you got a good price.</p>
+
+  <p>If you come to SwapChess from classical chess, your instincts will mislead you in a specific,
+  predictable way: you will value pawns at one point and conclude that spending one for tempo is
+  usually fine. It is not. In this game a pawn is also a <em>portal</em>, and every pawn you spend
+  is one fewer destination you will ever have again.</p>
+
+  <p>This page assumes you already know the rules. If not, start with
+  <a href="/how-to-play">How to Play</a>.</p>
+
+  <h2>1. Pawns are a depleting resource, not a currency</h2>
+
+  <p>Count your pawns. That number is an upper bound on how many SwapMoves you will make for the
+  rest of the game — and it only ever goes down, because swaps consume pawns and captures consume
+  pawns and promotion consumes pawns.</p>
+
+  <p>This produces an asymmetry that has no equivalent in classical chess. Early in the game, with
+  eight pawns, a swap costs you one-eighth of your mobility budget. In an endgame with two pawns
+  left, the same swap costs half of it. <strong>The price of a teleport rises through the game even
+  though the material cost stays at one pawn.</strong></p>
+
+  <p>Practical consequence: be more willing to swap in the opening and middlegame than your
+  material instincts suggest, and much less willing in the endgame. A player who hoards swaps for
+  a decisive late attack usually finds that by the time the attack arrives, the pawns funding it
+  have been traded off.</p>
+
+  <h2>2. Position matters more than the piece</h2>
+
+  <p>Beginners ask "which piece should I teleport?" That is the wrong question. Ask "which square
+  do I want to occupy?" — because the set of squares available to you is exactly the set of squares
+  your pawns are standing on, and that set is small and shrinking.</p>
+
+  <p>Your pawn structure is therefore also your teleport network. A pawn on g6 deep in enemy
+  territory is not just an advanced pawn; it is a permanent invitation for any of your pieces to
+  arrive there. A pawn chain locked on its home squares gives you eight destinations, all of them
+  useless.</p>
+
+  <div class="callout">
+    <div class="callout-title">Rule of thumb</div>
+    <p>An advanced pawn that cannot safely push further has not stopped being useful. It has become
+    a landing pad. Evaluate it that way before you trade it off.</p>
+  </div>
+
+  <h2>3. The colour-changing bishop</h2>
+
+  <p>This is the strongest single justification for spending a pawn, and it is unique to this game.</p>
+
+  <p>In chess, a bishop is condemned to one colour complex for the entire game. If all the action is
+  on light squares and you hold the dark-squared bishop, that piece is close to worthless and there
+  is nothing you can do about it. In SwapChess there is: teleport it onto any pawn standing on a
+  light square and it is a light-squared bishop forever.</p>
+
+  <p>A bad bishop is worth roughly two points. A good bishop is worth roughly three and a half. If a
+  single pawn converts one into the other, you have paid one point for two and a half, and the
+  conversion is permanent. Take that trade nearly every time it is available.</p>
+
+  <p>The same logic applies weakly to knights (relocating a rim knight to the centre) and barely at
+  all to rooks and queens, which can already reach most of the board.</p>
+
+  <h2>4. Swaps ignore blockers — so nothing is ever really defended</h2>
+
+  <p>The instinct that a position is safe because the lines into it are closed does not survive
+  contact with this rule. Your opponent's queen does not need an open file. It needs a pawn.</p>
+
+  <p>Before every move, run a two-second check: <em>which of my opponent's pawns are near my
+  king, and what could land on them?</em> That is the entire threat surface. It is a much shorter
+  list than "all possible attacking sequences," which makes SwapChess defence oddly tractable once
+  you build the habit.</p>
+
+  <p>The corollary is offensive. Getting a pawn near the enemy king is worth more here than the
+  space it gains, because it converts every piece you own into a potential attacker of that square.
+  Pawn storms are stronger in SwapChess than in chess, and they are stronger even when they stall.</p>
+
+  <div class="ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-slot=""
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <h2>5. King safety is a trap in both directions</h2>
+
+  <p>The king can teleport. This feels like a defensive superpower and is mostly a liability.</p>
+
+  <p><strong>The seduction:</strong> your king is under attack, you have a pawn on the far queenside,
+  you teleport the king there and the attack evaporates. Sometimes this genuinely works and it is
+  spectacular when it does.</p>
+
+  <p><strong>The problem:</strong> a king that teleports arrives alone. Your defenders are still
+  where you left them, and they cannot follow without spending more pawns you no longer have. You
+  have not escaped an attack; you have relocated your king to an undefended square and given your
+  opponent a fresh target with a full tempo to redeploy.</p>
+
+  <p>The mirror-image mistake is defensive and much more common: swapping a piece onto a pawn in
+  your own castled shelter. The f2 or g2 pawn you just removed was doing real work. Placing a rook
+  there in exchange for opening the diagonal into your king is frequently a losing trade even though
+  it looks like you added a defender. Count the attackers on the resulting position, not the
+  intention behind the move.</p>
+
+  <h2>6. Tempo is real but overrated</h2>
+
+  <p>A swap can move a piece across the board in one move where a normal route would take four. That
+  is a three-tempo gain for one pawn, which sounds excellent. It usually is not, for two reasons.</p>
+
+  <ol>
+    <li><strong>The piece arrives with no support.</strong> Tempo gained by teleporting a single
+    piece into enemy territory tends to be given straight back when that piece is attacked and has
+    to retreat — on foot, this time.</li>
+    <li><strong>You still only made one move.</strong> A swap consumes your turn. You have not
+    gained a move; you have made one very long move. The three-tempo figure counts a journey you
+    were never obliged to make.</li>
+  </ol>
+
+  <p>Swaps that pay off are the ones that produce an immediate concrete threat — a fork, a mate
+  threat, a defended outpost — not the ones that merely improve a piece's address.</p>
+
+  <h2>7. Common blunders</h2>
+
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th>Blunder</th><th>Why it loses</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Swapping onto your own passed pawn</td>
+        <td>You destroyed the piece that was about to become a queen to save a few tempi. Almost
+        never correct.</td>
+      </tr>
+      <tr>
+        <td>Swapping out of your castled shelter</td>
+        <td>Opens the file or diagonal into your own king. The added defender rarely compensates.</td>
+      </tr>
+      <tr>
+        <td>Teleporting the king "to safety"</td>
+        <td>The king arrives undefended and your pieces cannot follow.</td>
+      </tr>
+      <tr>
+        <td>Spending the last pawn on a flank</td>
+        <td>You have permanently deleted every future destination on that side of the board.</td>
+      </tr>
+      <tr>
+        <td>Swapping while in check without solving the check</td>
+        <td>Illegal — the move is rejected. Wastes your reading time, not your turn, but it means
+        you miscounted the threat.</td>
+      </tr>
+      <tr>
+        <td>Assuming a closed position is safe</td>
+        <td>Swaps ignore blockers. There is no such thing as a closed position here.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>8. A checklist before every swap</h2>
+
+  <ol>
+    <li>What concrete threat does this create <em>this move</em>? If the answer is "none, but the
+    piece is better placed," think again.</li>
+    <li>What was the pawn I am spending doing? Shelter, passed pawn, chain base, landing pad?</li>
+    <li>How many pawns will I have left, and does my plan need more swaps than that?</li>
+    <li>Does removing this pawn open a line toward my own king?</li>
+    <li>Can the arriving piece be attacked immediately, and can it be defended if it is?</li>
+  </ol>
+
+  <p>Five questions, most of which resolve in a second once you have the habit. The players who beat
+  the Master bot consistently are not the ones who swap the most — they are the ones who can say
+  what each swap bought.</p>
+
+  <a class="cta" href="/">Try it against the bot →</a>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Play</a>
+      <a href="/how-to-play">How to Play</a>
+      <a href="/strategy">Strategy</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+    </nav>
+    <div class="footer-meta">
+      © 2026 SwapChess · Contact:
+      <a href="mailto:haydenwarfield19@gmail.com">haydenwarfield19@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/ads.js" defer></script>
+</body>
+</html>

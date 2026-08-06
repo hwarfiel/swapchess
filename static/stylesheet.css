@@ -66,6 +66,10 @@ button { font-family: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  /* The landing page is now taller than the viewport on small screens.  Plain
+     `center` would push the top of the content off-screen where it cannot be
+     scrolled to; `safe center` falls back to start-alignment on overflow. */
+  justify-content: safe center;
   padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
 }
 .landing-inner {
@@ -311,6 +315,62 @@ button { font-family: inherit; }
   padding: 0 0.5rem;
 }
 .rules-hint strong { color: var(--gold2); font-weight: 600; }
+
+/* ── Landing: intro copy + footer ──────────────────────
+   Real, indexable text on the entry page, and the site-wide
+   navigation to the rules, strategy, about, privacy and terms
+   pages.  Lives inside .landing-inner so it is hidden along
+   with the rest of the landing screen once a game starts.
+   ─────────────────────────────────────────────────────── */
+.landing-about {
+  width: 100%;
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.landing-about h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+  text-align: center;
+}
+.landing-about p { margin-bottom: 0.9rem; }
+.landing-about p:last-child { margin-bottom: 0; }
+.landing-about a { color: var(--gold2); }
+.landing-about a:hover { color: var(--cream); }
+.landing-links { color: var(--cream); }
+
+.landing-footer {
+  width: 100%;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  font-size: 0.88rem;
+}
+.footer-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-nav a:hover { color: var(--gold2); text-decoration: underline; }
+.footer-meta { font-size: 0.8rem; color: var(--muted-dim); }
+.footer-meta a { color: var(--muted-dim); }
+.footer-meta a:hover { color: var(--gold2); }
 
 /* ── Game Screen ──────────────────────────────────────── */
 #game {
